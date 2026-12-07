@@ -4,21 +4,8 @@ on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
-      - name: Install Tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev clang-12 lld-12 llvm-12 git curl python3 cpio dwarves rsync kmod
-          sudo ln -sf /usr/bin/clang-12 /usr/bin/clang
-          sudo ln -sf /usr/bin/ld.lld-12 /usr/bin/ld.lld
-          sudo ln -sf /usr/bin/llvm-ar-12 /usr/bin/llvm-ar
-          sudo ln -sf /usr/bin/llvm-nm-12 /usr/bin/llvm-nm
-          sudo ln -sf /usr/bin/llvm-objcopy-12 /usr/bin/llvm-objcopy
-          sudo ln -sf /usr/bin/llvm-objdump-12 /usr/bin/llvm-objdump
-          sudo ln -sf /usr/bin/llvm-readelf-12 /usr/bin/llvm-readelf
-          sudo ln -sf /usr/bin/llvm-strip-12 /usr/bin/llvm-strip
-
       - name: Setup GKI 5.10 Environment
         run: |
           A="https://android.googlesource."
@@ -49,4 +36,3 @@ jobs:
         with:
           name: 88x2bu-ko-driver
           path: driver/*.ko
-

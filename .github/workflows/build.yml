@@ -15,7 +15,10 @@ jobs:
         run: |
           A="https://android.googlesource."
           B="com/kernel/common"
-          git clone --depth=1 -b android12-5.10-2023-11 "${A}${B}" kernel || git clone --depth=1 -b common-android12-5.10 "${A}${B}" kernel
+          REPO="${A}${B}"
+          BRANCH=$(git ls-remote --heads "$REPO" "*5.10*" | awk '{print $2}' | sed 's#refs/heads/##' | grep -E 'android12-5.10|common-android12-5.10' | head -n 1)
+          echo "Detected branch: $BRANCH"
+          git clone --depth=1 -b "$BRANCH" "$REPO" kernel
           cd kernel
           make ARCH=arm64 CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1 gki_defconfig
           ./scripts/config --set-str LOCALVERSION "-android12-9-00019-g6efebf1322d6-ab11471183"

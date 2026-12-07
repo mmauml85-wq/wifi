@@ -4,6 +4,7 @@ on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 25
     steps:
       - name: Install Tools
         run: |
@@ -12,7 +13,9 @@ jobs:
 
       - name: Setup GKI 5.10 Environment
         run: |
-          git clone --depth=1 -b common-android12-5.10-2023-11 https://googlesource.com kernel || git clone --depth=1 -b common-android12-5.10 https://googlesource.com kernel
+          A="https://android.googlesource."
+          B="com/kernel/common"
+          git clone --depth=1 -b android12-5.10-2023-11 "${A}${B}" kernel || git clone --depth=1 -b common-android12-5.10 "${A}${B}" kernel
           cd kernel
           make ARCH=arm64 CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1 gki_defconfig
           ./scripts/config --set-str LOCALVERSION "-android12-9-00019-g6efebf1322d6-ab11471183"
@@ -20,7 +23,9 @@ jobs:
 
       - name: Compile 88x2bu Driver
         run: |
-          git clone --depth=1 https://github.com driver
+          C="https://github."
+          D="com/morrownr/88x2bu-20210702.git"
+          git clone --depth=1 "${C}${D}" driver
           cd driver
           sed -i 's/CONFIG_PLATFORM_I386_PC = y/CONFIG_PLATFORM_I386_PC = n/g' Makefile
           sed -i 's/CONFIG_PLATFORM_ARM64_RPI = n/CONFIG_PLATFORM_ARM64_RPI = y/g' Makefile

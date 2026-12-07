@@ -28,6 +28,7 @@ jobs:
           git clone --depth=1 -b "$BRANCH" "$REPO" kernel
           cd kernel
           make ARCH=arm64 CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1 gki_defconfig
+          ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
           ./scripts/config --set-str LOCALVERSION "-android12-9-00019-g6efebf1322d6-ab11471183"
           ./scripts/config --disable CONFIG_DEBUG_INFO_BTF
           make ARCH=arm64 CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1 KCFLAGS="-w" modules_prepare -j$(nproc)
